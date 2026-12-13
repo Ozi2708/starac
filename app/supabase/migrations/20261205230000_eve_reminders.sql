@@ -42,4 +42,11 @@ end $$;
 
 revoke all on function public.notify_eve_reminders(interval) from public, anon, authenticated;
 
-select cron.schedule('gp-eve-reminders', '*/10 * * * *', 'select public.notify_eve_reminders()');
+-- Toutes les 10 min (si pg_cron est activé sur le projet, comme les autres relances)
+do $cron$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('gp-eve-reminders', '*/10 * * * *', 'select public.notify_eve_reminders()');
+  end if;
+end
+$cron$;

@@ -38,6 +38,14 @@ update question_options set color = '#ff4a78', member_ids = '{...}' where id = '
 
 Les clôtures suivent la date réelle du prime (`primes.airs_at` + 35 min, garde-fou en base) : un prime avancé au vendredi décale tout.
 
+### Régie live du prime (écran `/regie`, admins, sur le téléphone)
+Accès : bouton drapeau sur l'accueil (pastille pendant le direct) ou Profil → « Régie du prime ».
+- **Fermer les votes maintenant** (`admin_close_question_now`) au début d'une annonce ; **Rouvrir** (`admin_reopen_question`) tant que rien n'est publié.
+- Toucher la bonne réponse (photos, couleurs d'équipe/duel, Oui/Non, nombre) → aperçu « X joueurs sur Y ont trouvé » → **Publier** (`publish_result`). **Corriger** republie sans doublon.
+- Brouillon (pari improbable de la Régie) : **Ouvrir aux joueurs** ou l'écarter.
+- **Clôturer le prime** (`admin_finish_prime`) : éliminé(s) et immunisé(s) pré-remplis depuis les résultats publiés, autres nommés/immunisés remis en compétition, brouillons annulés, `close_prime`, date du prime suivant.
+- Les téléphones se mettent à jour tout de suite (Realtime sur `questions` et `notifications`, `src/lib/live.ts`).
+
 ### Relances automatiques (pg_cron, toutes les 10 min)
 - `notify_eve_reminders()` : **la veille** (entre 24 h et 2 h avant la première clôture d'un prime), une notification par joueur listant les paris de ce prime qu'il n'a pas joués (dédoublonnée par prime).
 - `notify_deadlines()` : **2 h avant** chaque clôture, « Clôture bientôt » par pari non joué.

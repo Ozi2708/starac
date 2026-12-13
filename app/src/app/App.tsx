@@ -19,6 +19,9 @@ import { Notifications } from '@/features/notifications/Notifications';
 import { Finale } from '@/features/finale/Finale';
 import { NotConfigured } from './NotConfigured';
 
+// Régie du prime (admins) : chargée à la demande, avec l'administration
+const Regie = lazy(() => import('@/features/regie/Regie').then((m) => ({ default: m.Regie })));
+
 const AdminApp = lazy(() => import('@/features/admin/AdminApp'));
 
 export function MobileFallback() {
@@ -92,6 +95,7 @@ export function App() {
                 <Route path="/candidats/:id" element={<CandidateDetail />} />
                 <Route path="/notifications" element={<Notifications />} />
                 <Route path="/finale" element={<Finale />} />
+                <Route path="/regie" element={<Suspense fallback={null}><Regie /></Suspense>} />
               </Route>
               <Route path="/ligues/:id" element={<LeagueRedirect />} />
               <Route path="*" element={<Navigate to="/" replace />} />

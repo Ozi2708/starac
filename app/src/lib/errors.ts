@@ -25,6 +25,7 @@ const MESSAGES: Record<string, [string, string]> = {
   BAD_STATUS: ['Action impossible', 'Le statut de la question ne le permet pas.'],
   RESULTS_PENDING: ['Résultats en attente', 'Publie ou annule toutes les questions du prime avant de clôturer la semaine.'],
   PRIME_NOT_FOUND: ['Prime introuvable', ''],
+  PRIME_CLOSED: ['Prime déjà clôturé', 'Recharge la page : le prime suivant est peut-être déjà prêt.'],
   SEASON_NOT_FOUND: ['Saison introuvable', 'Crée d’abord la saison.'],
   CANDIDATE_NOT_FOUND: ['Candidat introuvable', ''],
 };

@@ -4,6 +4,7 @@ import { BottomNav } from '@/components/ui/game';
 import { useGame, useSeason } from '@/lib/queries';
 import { needsAction } from '@/lib/game';
 import { InstallGuideAuto } from '@/features/install/InstallGuide';
+import { useLiveSync } from '@/lib/live';
 
 const NAV = [
   { value: '/', label: 'Accueil', icon: 'house' },
@@ -35,6 +36,7 @@ function Nav() {
 /** Colonne mobile (390–480px) centrée, fond violet avec halo, BottomNav fixe. */
 export function MobileShell({ children, nav = true }: { children: ReactNode; nav?: boolean }) {
   const loc = useLocation();
+  useLiveSync();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [loc.pathname]);

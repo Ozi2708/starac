@@ -20,7 +20,7 @@ import { InviteCard } from '@/features/leagues/InviteCard';
 export function Dashboard({ season }: { season: Season }) {
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const { profile, userId } = useAuth();
+  const { profile, userId, isAdmin } = useAuth();
   const primes = usePrimes(season.id);
   const game = useGame(season.id);
   const cands = useCandidates(season.id);
@@ -82,6 +82,7 @@ export function Dashboard({ season }: { season: Season }) {
           <span className="t-h3 truncate">Salut {profile?.pseudo}</span>
         </button>
         {isDemoSeason(season) && <Badge>Démo</Badge>}
+        {isAdmin && <IconButton icon="flag" label="Régie du prime" dot={!!live} onClick={() => navigate('/regie')} />}
         <IconButton icon="bell" label="Notifications" dot={unread} onClick={() => navigate('/notifications')} />
       </div>
 

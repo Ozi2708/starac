@@ -186,6 +186,7 @@ export function Profile() {
           <Row icon="users" label="Mes ligues" onClick={() => navigate('/classement')} />
           <Row icon="download" label="Exporter mes données" sub="Pronos, points, ligues, badges (JSON)" onClick={exportData} />
           <Row icon="trash" label="Supprimer mon compte" sub="Définitif : pronos et points effacés" onClick={() => setConfirmDelete(true)} />
+          {isAdmin && <Row icon="flag" label="Régie du prime" sub="Fermer les votes et publier les résultats en direct" onClick={() => navigate('/regie')} />}
           {isAdmin && <Row icon="layout-dashboard" label="Administration" onClick={() => navigate('/admin')} />}
           <Row icon="log-out" label="Me déconnecter" onClick={async () => { await signOut(); navigate('/'); }} />
         </div>
