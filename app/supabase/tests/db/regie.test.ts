@@ -82,4 +82,18 @@ describe('Régie live', () => {
     expect((await db.sql(`select count(*)::int as n from primes where season_id = $1 and number = 2`, [season]))[0].n).toBe(1);
     expect(await rpcErr(db.as(admin, `select admin_finish_prime($1, '{}'::uuid[], '{}'::uuid[], null)`, [prime]))).toContain('PRIME_CLOSED');
   });
+
+  it('refuse un éliminé, sauf si le pari l’autorise (repêchage)', async () => {
+    const [{ id: p2 }] = await db.sql(`select id from primes where season_id = $1 and number = 2`, [season]);
+    const [{ id: q }] = await db.as(admin, `select admin_save_question($1::jsonb) as id`, [JSON.stringify({
+      prime_id: p2, category: 'weekly', type: 'single', title: 'Qui rejoindra la tournée ?', validation_criteria: 'Repêché à l’antenne.',
+      options_source: 'custom', min_selections: 1, max_selections: 1, points: 30, closes_at: new Date(Date.now() + 3600_000).toISOString(), status: 'draft',
+    })]);
+    for (const n of ['Inès', 'Noah']) await db.as(admin, `insert into question_options(question_id, label, candidate_id) values ($1, $2, $3)`, [q, n, cand[n]]);
+    await db.as(admin, `select open_question($1)`, [q]);
+    const opt = await db.optionIds(q, ['Inès']); // éliminée au prime 1
+    expect(await rpcErr(db.as(A, `select submit_prediction($1, $2::uuid[])`, [q, opt]))).toContain('CANDIDATE_ELIMINATED');
+    await db.as(admin, `update questions set allow_eliminated = true where id = $1`, [q]);
+    expect(await rpcErr(db.as(A, `select submit_prediction($1, $2::uuid[])`, [q, opt]))).toBe('NO_ERROR');
+  });
 });

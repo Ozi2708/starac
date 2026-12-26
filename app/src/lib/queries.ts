@@ -111,7 +111,7 @@ export function useGame(seasonId?: string) {
       const options = q.data!.options.filter((o) => o.question_id === x.id);
       const mine = q.data!.mine.find((m) => m.question_id === x.id) ?? null;
       const locked = x.status !== 'open' || new Date(x.closes_at).getTime() <= now;
-      const outOptionIds = options.filter((o) => o.candidate_id && gone.has(o.candidate_id)).map((o) => o.id);
+      const outOptionIds = x.allow_eliminated ? [] : options.filter((o) => o.candidate_id && gone.has(o.candidate_id)).map((o) => o.id);
       return {
         ...x,
         options,

@@ -46,6 +46,9 @@ Accès : bouton drapeau sur l'accueil (pastille pendant le direct) ou Profil →
 - **Clôturer le prime** (`admin_finish_prime`) : éliminé(s) et immunisé(s) pré-remplis depuis les résultats publiés, autres nommés/immunisés remis en compétition, brouillons annulés, `close_prime`, date du prime suivant.
 - Les téléphones se mettent à jour tout de suite (Realtime sur `questions` et `notifications`, `src/lib/live.ts`).
 
+### Pari sur des élèves éliminés (repêchage)
+Par défaut, l'app masque les éliminés et la base les refuse. Pour les proposer : `update questions set allow_eliminated = true where id = '<q>';`
+
 ### Relances automatiques (pg_cron, toutes les 10 min)
 - `notify_eve_reminders()` : **la veille** (entre 24 h et 2 h avant la première clôture d'un prime), une notification par joueur listant les paris de ce prime qu'il n'a pas joués (dédoublonnée par prime).
 - `notify_deadlines()` : **2 h avant** chaque clôture, « Clôture bientôt » par pari non joué.

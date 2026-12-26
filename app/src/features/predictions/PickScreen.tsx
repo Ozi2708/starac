@@ -126,7 +126,7 @@ export function PickScreen() {
     if (outIds.has(o.id)) return 'Plus en lice';
     if (draft.includes(o.id)) return isOrdered ? `Mon choix · ${draft.indexOf(o.id) + 1}` : 'Mon choix';
     const c = o.candidate_id ? candById.get(o.candidate_id) : null;
-    return c ? statusLabel(c.status, c.gender)[0] : undefined;
+    return c && !q.allow_eliminated ? statusLabel(c.status, c.gender)[0] : undefined;
   };
   const badge = locked
     ? { label: q.status === 'cancelled' ? 'Annulé' : published ? 'Résultat publié' : 'Verrouillé', tone: published ? 'gold' : 'closed', icon: 'lock' }

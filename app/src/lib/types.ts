@@ -96,6 +96,8 @@ export interface Question {
   status: QuestionStatus;
   sort_order: number;
   cancelled_reason: string | null;
+  /** Pari sur des élèves éliminés (repêchage) : ils restent proposés et acceptés. */
+  allow_eliminated?: boolean;
   created_at: string;
 }
 
